@@ -246,12 +246,23 @@
     if (location.hash === '#q') form.elements.q.focus();
   });
 
-  // ---- Видео первого экрана: не крутить при reduced motion ----
+  // ---- Видео первого экрана: грузим после страницы, играем только когда скачалось ----
+  // Пока видео нет, виден постер (первый кадр). Медленная сеть, экономия трафика или reduced motion — остаётся постер.
   const v = document.querySelector('.hero__video');
   if (v) {
     const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => { if (rm.matches) { v.pause(); v.removeAttribute('autoplay'); } };
-    sync(); rm.addEventListener('change', sync);
-    v.addEventListener('error', () => v.remove(), true);
+    const c = navigator.connection || {};
+    const slow = c.saveData || /2g|3g/.test(c.effectiveType || '');
+    if (!rm.matches && !slow) {
+      const start = () => {
+        v.src = window.innerWidth < 900 || (c.downlink && c.downlink < 5) ? v.dataset.srcSm : v.dataset.srcLg;
+        v.preload = 'auto';
+        v.addEventListener('canplaythrough', () => v.play().catch(() => {}), { once: true });
+        v.addEventListener('error', () => v.removeAttribute('src'), { once: true });
+        v.load();
+      };
+      if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+    }
+    rm.addEventListener('change', () => { if (rm.matches) v.pause(); });
   }
 })();

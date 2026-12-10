@@ -1065,3 +1065,24 @@ button.hdr__icon { border: 0; background: none; cursor: pointer; padding: 0; }
 .dir { grid-template-columns: minmax(0, 1fr); }
 .dir__name { hyphens: auto; overflow-wrap: break-word; }
 .dir__name > span { min-width: 0; }
+
+/* Кнопки — синий бренда и крупнее (скрин клиента skr.sh/setdAiJP0Xs, 10.12.2026). Белый на #1A6FA8 — 5.3:1 */
+:root { --color-btn: #1A6FA8; --color-btn-hover: #155B8A; --color-btn-soft: #E8F1F9; }
+.btn { min-height: max(48px, 3rem); padding-inline: 1.75rem; font-size: var(--text-md); }
+.btn--sm { min-height: max(44px, 2.75rem); padding-inline: var(--space-md); font-size: var(--text-sm); }
+.btn--lg { min-height: 3.75rem; padding-inline: 2rem; font-size: var(--text-lg); }
+.btn--lg .i { width: 1.375rem; height: 1.375rem; }
+.btn--primary { background: var(--color-btn); }
+.btn--primary:hover { background: var(--color-btn-hover); }
+.btn--outline { border-width: 2px; border-color: var(--color-btn); color: var(--color-btn); }
+.btn--outline:hover { background: var(--color-btn-soft); }
+.btn--ghost:hover { border-color: var(--color-btn); color: var(--color-btn); }
+@media (max-width: 30rem) { .hero3__actions .btn--lg { width: 100%; } }
+/* «Похожие товары»: правило на 5/4 колонки выше перекрывало мобильную перестройку — 4 колонки по 66px на телефоне */
+@media (max-width: 75rem) { .pgrid--row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 60rem) { .pgrid--row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30rem) {
+  .pgrid--row { grid-template-columns: minmax(0, 1fr); }
+  /* Крупные кнопки на телефоне — во всю ширину, текст может переноситься */
+  .btn--lg { width: 100%; padding-inline: 1.25rem; font-size: var(--text-md); white-space: normal; text-align: center; }
+}
